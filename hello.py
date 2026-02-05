@@ -10,12 +10,14 @@ def something_else():
     result = 10
     return(result)
 
-@flow
-def hello_world():
-    sub_flow_message = something_else()
-    task_message = create_message()
-    new_message = task_message + str(sub_flow_message)
-    print(task_message)
+@flow(log_prints=True)
+def my_flow(name: str = "world"):
+    print(f"Hello, {name}!")
 
 if __name__ == "__main__":
-    hello_world()    
+    my_flow.deploy(
+        name="demo-deployment",
+        work_pool_name="workPool-Demo",
+        image="my-registry.com/my-docker-image:my-tag",
+        push=False # switch to True to push to your image registry
+    )  
